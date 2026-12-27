@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DeepHour — Web Showcase
 
-## Getting Started
+The product showcase website for **DeepHour**, a local-first Android app for planning tasks, protecting focus, and reflecting on the work you finish.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4, and Framer Motion.
+
+## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configure links
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and fill in any values you have:
 
-## Learn More
+```bash
+cp .env.example .env.local
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Purpose | When empty |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Site origin used for metadata and Open Graph URLs. | Falls back to `http://localhost:3000`. |
+| `NEXT_PUBLIC_GITHUB_URL` | Public DeepHour repository URL. | Header “GitHub” scrolls to `#github`; source buttons show a disabled “Source coming soon” state. |
+| `NEXT_PUBLIC_APP_DOWNLOAD_URL` | Android download URL. | “Get the App” opens the coming-soon dialog. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`NEXT_PUBLIC_*` values are inlined into the client bundle. Restart the dev server or rebuild after changing them. Do not commit `.env.local`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Link behavior in the site:
 
-## Deploy on Vercel
+- `Explore DeepHour` scrolls to the app showcase (`#showcase`).
+- `Get the App` opens the download link when configured; otherwise it opens the coming-soon dialog.
+- Source links open `NEXT_PUBLIC_GITHUB_URL` when configured; otherwise they remain disabled and honest about it.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local Turbopack dev server. |
+| `npm run build` | Create a production build. |
+| `npm run start` | Serve the production build. |
+| `npm run lint` | Run ESLint. |
+| `npm run typecheck` | Run `tsc --noEmit`. |
+
+## Sections
+
+1. Sticky navigation with mobile menu
+2. Hero with floating product widgets and a real app screen
+3. Product philosophy and principles
+4. Seven feature cards with bespoke interface previews
+5. App showcase with four tabbed, genuine app screens
+6. Focus loop with an interactive browser timer preview
+7. Technology stack with versions taken from the app manifest
+8. Source and transparency section
+9. Final call to action and footer
+10. Accessible “Get the App” coming-soon dialog
+
+## Real screens, previews, and facts
+
+- **Genuine app captures:** `public/screens/home.png`, `focus.png`, `schedule.png`, and `insights.png` are captured from DeepHour v1.0.0 on an Android emulator.
+- **Coded previews:** the floating hero widgets, feature-card interfaces, and the interactive Focus Experience timer are illustrations built in HTML/CSS/React, not app screenshots. The feature cards and the Focus Experience timer are labeled as previews in the interface. The floating hero widgets are decorative and hidden from assistive technology.
+- **Verified stack:** the versions shown in the Technology section come from the DeepHour mobile app’s `package.json` (`expo ~57.0.28`, `react-native 0.86.3`, `react 19.2.3`, and related packages).
+- **No invented links or metrics:** external links are limited to configured URLs and verified public profiles. The repository is private at the time of writing, so source CTAs show a coming-soon state until `NEXT_PUBLIC_GITHUB_URL` is set.
+
+## Project structure
+
+```text
+src/
+  app/
+    globals.css          Design tokens, utilities, motion, base styles
+    layout.tsx           Fonts, metadata, viewport
+    page.tsx             Home route
+    opengraph-image.tsx  Generated social share image
+  components/
+    landing/             Page sections, widgets, dialog, shared pieces
+  lib/
+    content.ts           Copy and structured content
+    site-config.ts       Environment-backed links and app version
+    cn.ts                Class name helper
+public/
+  brand/                 DeepHour mark and app icon
+  screens/               Genuine Android app captures (720 × 1600)
+```
+
+Local capture and verification files live in `artifacts/`, which is ignored by Git.
+
+## Notes
+
+- The Open Graph image is generated on request via `next/og`.
+- Animations respect `prefers-reduced-motion`.
+- When deploying, set the environment variables in the hosting provider before building so the public URLs are baked into the static output.
