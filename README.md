@@ -50,23 +50,26 @@ Link behavior in the site:
 
 ## Sections
 
-The page is one short editorial layout:
+The page is a standalone editorial brand site with original SVG artwork:
 
-1. Sticky navigation: logo, Home, Features, GitHub, and the Get the App button
-2. Two-column hero: a compact weekly focus chart (sample data) on the left, serif headline and calls to action on the right
-3. Three feature columns with thin dividers
-4. FAQ: questions in bold with answers below, separated by thin rules
-5. Closing call to action: “Make time for what matters.” with the Get DeepHour button
-6. Footer: logo, copyright, GitHub, Privacy, and Get the App
-7. Accessible Get the App coming-soon dialog
+1. Sticky navigation: logo, section links, GitHub, the Get DeepHour button, and a full-screen mobile menu
+2. Hero: “Make time for what matters.” with an animated orbital dial that reacts to the cursor
+3. Full-width typography marquee: Focus, Clarity, Intention, Balance, Simplicity
+4. Manifesto: “Less noise. More meaning.” with scroll-driven word reveals and contour artwork
+5. Features: Organization, Focus, Progress, and Intentional living, each with its own abstract artwork and layout
+6. Forest-green section: “The world is loud. Your mind doesn’t have to be.”
+7. How it works: three principles on a scroll-drawn timeline
+8. FAQ: compact two-column accordion
+9. Closing call to action: “Your time. Your attention. Your life.” with the Get DeepHour button
+10. Footer: navigation, GitHub, privacy policy, credits, and a large DeepHour wordmark
+11. Accessible Get DeepHour coming-soon dialog
 
-Section anchors: `#top`, `#features`, and `#faq`.
+Section anchors: `#top`, `#manifesto`, `#features`, `#quiet`, `#approach`, and `#faq`.
 
 ## Real screens, previews, and facts
 
-- **Sample hero chart:** the hero shows a weekly focus chart built from illustrative sample data. It is not real user data. `public/screens/home.png` stays in the project as the genuine DeepHour v1.0.0 Android capture but is not rendered on the page.
-- **Genuine app capture:** the screenshot in `public/screens/home.png` was captured from DeepHour v1.0.0 on an Android emulator.
-- **No invented links or metrics:** external links are limited to configured URLs and verified public profiles.
+- **No app mockups:** the page does not show the DeepHour app interface. All visuals are original SVG artwork. `public/screens/` stays in the project but is not rendered on the page.
+- **No invented links or metrics:** external links are limited to configured URLs and verified public profiles. The page shows no testimonials, statistics, or user counts.
 
 ## Project structure
 

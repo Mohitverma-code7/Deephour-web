@@ -12,6 +12,7 @@ const inter = Inter({
 const dmSerif = DM_Serif_Display({
   variable: "--font-dm-serif",
   weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -35,8 +36,6 @@ export const metadata: Metadata = {
     "task management",
     "Android focus app",
     "local-first",
-    "Expo",
-    "React Native",
   ],
   authors: [{ name: "Mohit Kumar" }],
   creator: "Mohit Kumar",
@@ -63,7 +62,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f5ef",
+  themeColor: "#f6f5f0",
   colorScheme: "light",
 };
 

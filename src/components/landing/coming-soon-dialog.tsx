@@ -146,11 +146,11 @@ export function ComingSoonDialog({ open, onClose }: ComingSoonDialogProps) {
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
-                  href="#features"
+                  href="#approach"
                   onClick={onClose}
                   className="btn btn-primary w-full sm:w-auto"
                 >
-                  See the features
+                  See how it works
                 </a>
                 <a
                   href={siteConfig.privacyPolicyUrl}

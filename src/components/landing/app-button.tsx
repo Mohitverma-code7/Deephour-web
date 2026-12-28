@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import { Magnetic } from "@/components/landing/magnetic";
 import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/site-config";
 
@@ -8,7 +9,7 @@ interface AppButtonProps {
   onGetApp: () => void;
   className?: string;
   size?: "sm" | "lg";
-  variant?: "primary" | "outline";
+  variant?: "primary" | "outline" | "light";
   label?: string;
 }
 
@@ -17,42 +18,52 @@ export function AppButton({
   className,
   size,
   variant = "primary",
-  label = "Get the App",
+  label = "Get DeepHour",
 }: AppButtonProps) {
   const classes = cn(
     "btn group",
-    variant === "primary" ? "btn-primary" : "btn-outline",
+    variant === "primary" && "btn-primary",
+    variant === "outline" && "btn-outline",
+    variant === "light" && "btn-light",
     size === "sm" && "btn-sm",
     size === "lg" && "btn-lg",
-    className,
   );
 
   const content = (
     <>
-      {label}
-      <ArrowUpRight
+      <span>{label}</span>
+      <span
         aria-hidden="true"
-        className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-      />
+        className={cn(
+          "grid size-6 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45",
+          variant === "primary" ? "bg-paper/15" : "bg-ink/8",
+        )}
+      >
+        <ArrowUpRight className="size-3.5" />
+      </span>
     </>
   );
 
   if (siteConfig.downloadUrl) {
     return (
-      <a
-        href={siteConfig.downloadUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={classes}
-      >
-        {content}
-      </a>
+      <Magnetic className={cn("inline-flex", className)}>
+        <a
+          href={siteConfig.downloadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={classes}
+        >
+          {content}
+        </a>
+      </Magnetic>
     );
   }
 
   return (
-    <button type="button" onClick={onGetApp} className={classes}>
-      {content}
-    </button>
+    <Magnetic className={cn("inline-flex", className)}>
+      <button type="button" onClick={onGetApp} className={classes}>
+        {content}
+      </button>
+    </Magnetic>
   );
 }

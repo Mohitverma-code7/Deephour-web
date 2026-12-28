@@ -9,19 +9,16 @@ interface SectionLabelProps {
 
 export function SectionLabel({ index, label, dark = false, className }: SectionLabelProps) {
   return (
-    <div
+    <p
       className={cn(
-        "eyebrow flex-wrap",
-        dark ? "text-paper/55" : "text-muted",
+        "eyebrow inline-flex items-center gap-2.5",
+        dark ? "text-paper/60" : "text-muted",
         className,
       )}
     >
-      <span className={dark ? "text-sage-soft" : "text-sage-deep"}>{index}</span>
-      <span
-        aria-hidden="true"
-        className={cn("h-px w-8", dark ? "bg-paper/25" : "bg-ink/20")}
-      />
+      <span className={dark ? "text-sage-soft" : "text-forest"}>{index}</span>
+      <span aria-hidden="true" className={cn("h-px w-8", dark ? "bg-paper/30" : "bg-ink/25")} />
       <span>{label}</span>
-    </div>
+    </p>
   );
 }

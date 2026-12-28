@@ -5,9 +5,9 @@ function readPublicUrl(value: string | undefined): string | null {
 
 export const siteConfig = {
   name: "DeepHour",
-  title: "DeepHour — Own Your Time. Find Your Focus.",
+  title: "DeepHour — Make Time for What Matters.",
   description:
-    "DeepHour is a calmer space to organize your tasks, build better focus habits, and make every hour count. Explore the Android app, its focus timer, local-first insights, and the technology behind it.",
+    "DeepHour is a calmer space to organize your tasks, protect your focus, and make every hour count. A local-first Android app built around attention, not noise.",
   appVersion: "1.0.0",
   githubUrl: readPublicUrl(process.env.NEXT_PUBLIC_GITHUB_URL),
   downloadUrl: readPublicUrl(process.env.NEXT_PUBLIC_APP_DOWNLOAD_URL),
