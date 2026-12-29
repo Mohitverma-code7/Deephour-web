@@ -2,8 +2,10 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { PebbleMascot } from "@/components/landing/mascots";
+import { MascotLayer } from "@/components/landing/mascots/mascot-provider";
+import { Dreamer } from "@/components/landing/mascots/dreamer";
 import { Reveal } from "@/components/landing/reveal";
-import { SectionLabel } from "@/components/landing/section-label";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -48,7 +50,6 @@ export function DarkSection() {
     offset: ["start end", "end start"],
   });
   const artY = useTransform(scrollYProgress, [0, 1], [70, -70]);
-  const ringY = useTransform(scrollYProgress, [0, 1], [-40, 60]);
 
   return (
     <section
@@ -115,35 +116,8 @@ export function DarkSection() {
         </svg>
       </motion.div>
 
-      {/* Concentric signal rings */}
-      <motion.div
-        aria-hidden="true"
-        style={reduceMotion ? undefined : { y: ringY }}
-        className="pointer-events-none absolute -right-40 top-10 -z-10 hidden size-[34rem] sm:block"
-      >
-        {[0, 1, 2, 3].map((ring) => (
-          <div
-            key={ring}
-            className="pulse-ring absolute inset-0 rounded-full border border-cream/15"
-            style={{
-              animationDelay: `${ring * 1.5}s`,
-              inset: `${ring * 14}%`,
-            }}
-          />
-        ))}
-        <div className="absolute inset-[38%] rounded-full border border-cream/25" />
-        <div className="absolute inset-[48%] rounded-full bg-cream/70" />
-      </motion.div>
-
-      <div className="container-page relative py-24 sm:py-36">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="02" label="Quiet by design" dark />
-          <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-paper/45">
-            A stance, not a feature
-          </span>
-        </div>
-
-        <h2 className="mt-12 font-serif text-[clamp(2.6rem,7.6vw,7rem)] leading-[0.98] tracking-[-0.025em] text-cream sm:mt-16">
+      <div className="container-page relative py-20 sm:py-28">
+        <h2 className="font-serif text-[clamp(2.6rem,7.6vw,7rem)] leading-[0.98] tracking-[-0.025em] text-cream">
           <Reveal>
             <span className="block">The world</span>
             <span className="block">
@@ -157,30 +131,18 @@ export function DarkSection() {
             <span className="block lg:pl-[16%]">
               doesn’t <span className="italic text-gold">have</span> to be.
             </span>
-          </Reveal>
+                    </Reveal>
         </h2>
-
-        <div className="mt-16 grid gap-8 border-t border-cream/15 pt-8 sm:mt-24 lg:grid-cols-12 lg:items-end">
-          <Reveal className="lg:col-span-5">
-            <p className="max-w-[26rem] text-[1.02rem] leading-[1.85] text-cream/75">
-              No badges. No noise to keep up with. DeepHour keeps the distractions out so your
-              attention can stay where you put it.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
-            <dl className="grid grid-cols-2 gap-6 font-mono text-[0.62rem] uppercase tracking-[0.2em]">
-              <div className="border-l border-cream/25 pl-4">
-                <dt className="text-paper/45">Noise</dt>
-                <dd className="mt-2 text-[0.82rem] tracking-[0.14em] text-cream">Off</dd>
-              </div>
-              <div className="border-l border-cream/25 pl-4">
-                <dt className="text-paper/45">Attention</dt>
-                <dd className="mt-2 text-[0.82rem] tracking-[0.14em] text-cream">Yours</dd>
-              </div>
-            </dl>
-          </Reveal>
-        </div>
       </div>
+
+      <MascotLayer id="dreamer" className="absolute right-[7%] top-[20%] z-10 hidden lg:block">
+        <Dreamer tone="dark" className="w-32 xl:w-40" />
+      </MascotLayer>
+
+      <PebbleMascot
+        tone="dark"
+        className="absolute bottom-10 right-6 z-10 hidden w-28 lg:block xl:right-14 xl:w-40"
+      />
     </section>
   );
 }

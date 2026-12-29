@@ -6,7 +6,7 @@ import { DarkSection } from "@/components/landing/dark-section";
 import { FaqSection } from "@/components/landing/faq-section";
 import { HeroSection } from "@/components/landing/hero-section";
 import { HowItWorks } from "@/components/landing/how-it-works";
-import { MarqueeStrip } from "@/components/landing/marquee-strip";
+import { MascotProvider } from "@/components/landing/mascots/mascot-provider";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
 
@@ -16,7 +16,8 @@ export function LandingPage() {
   const closeDialog = useCallback(() => setDialogOpen(false), []);
 
   return (
-    <>
+    <MascotProvider>
+      <>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-paper"
@@ -27,8 +28,7 @@ export function LandingPage() {
       <SiteHeader onGetApp={openDialog} />
 
       <main id="main">
-        <HeroSection />
-        <MarqueeStrip />
+        <HeroSection onGetApp={openDialog} />
         <HowItWorks />
         <DarkSection />
         <FaqSection />
@@ -36,6 +36,7 @@ export function LandingPage() {
 
       <SiteFooter />
       <ComingSoonDialog open={dialogOpen} onClose={closeDialog} />
-    </>
+      </>
+    </MascotProvider>
   );
 }

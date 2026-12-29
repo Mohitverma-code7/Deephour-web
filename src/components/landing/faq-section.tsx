@@ -18,7 +18,6 @@ export function FaqSection() {
       <div className="container-page grid gap-12 py-24 sm:py-32 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <SectionLabel index="03" label="Questions" />
             <h2 className="mt-6 font-serif text-[clamp(2.2rem,4.4vw,3.7rem)] leading-[1.04] tracking-[-0.015em] text-ink">
               Questions, <span className="italic text-forest">answered</span> plainly.
             </h2>
@@ -37,6 +36,7 @@ export function FaqSection() {
                 className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
             </a>
+
           </div>
         </div>
 
@@ -117,6 +117,7 @@ export function FaqSection() {
           </ul>
         </div>
       </div>
+
     </section>
   );
 }

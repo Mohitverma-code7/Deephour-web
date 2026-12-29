@@ -2,44 +2,14 @@
 
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { useRef } from "react";
+import { CrescentMascot, DotMascot, SproutMascot } from "@/components/landing/mascots";
+import { MascotLayer } from "@/components/landing/mascots/mascot-provider";
+import { Sleepyhead } from "@/components/landing/mascots/sleepyhead";
 import { Reveal } from "@/components/landing/reveal";
 import { SectionLabel } from "@/components/landing/section-label";
 import { principles } from "@/lib/landing-content";
 
-function PlanArt({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" className={className} aria-hidden="true">
-      <circle cx="16" cy="18" r="5" />
-      <path d="M32 18h48" />
-      <circle cx="26" cy="40" r="5" />
-      <path d="M42 40h60" />
-      <circle cx="16" cy="62" r="5" />
-      <path d="M32 62h36" />
-    </svg>
-  );
-}
-
-function FocusStepArt({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" className={className} aria-hidden="true">
-      <circle cx="60" cy="40" r="30" strokeDasharray="2 6" />
-      <circle cx="60" cy="40" r="19" />
-      <circle cx="60" cy="40" r="6" fill="currentColor" stroke="none" />
-      <path d="M6 40h14M100 40h14" />
-    </svg>
-  );
-}
-
-function ReflectStepArt({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" className={className} aria-hidden="true">
-      <path d="M42 12a28 28 0 1 0 30 42A24 24 0 0 1 42 12Z" />
-      <path d="M86 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" />
-    </svg>
-  );
-}
-
-const stepArt = [PlanArt, FocusStepArt, ReflectStepArt] as const;
+const stepArt = [SproutMascot, DotMascot, CrescentMascot] as const;
 
 export function HowItWorks() {
   const listRef = useRef<HTMLOListElement>(null);
@@ -54,7 +24,6 @@ export function HowItWorks() {
       <div className="container-page py-24 sm:py-32">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionLabel index="01" label="How it works" />
             <h2 className="mt-6 font-serif text-[clamp(2.3rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.02em] text-ink">
               Three steps. <span className="italic text-forest">No rush.</span>
             </h2>
@@ -91,12 +60,11 @@ export function HowItWorks() {
                 <Reveal delay={index * 0.08} className="mt-8">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="eyebrow">Step {principle.index}</p>
-                      <h3 className="mt-3 max-w-[16rem] font-serif text-[clamp(1.7rem,2.7vw,2.3rem)] leading-[1.1] text-ink">
+                      <h3 className="max-w-[16rem] font-serif text-[clamp(1.7rem,2.7vw,2.3rem)] leading-[1.1] text-ink">
                         {principle.title}
                       </h3>
                     </div>
-                    <StepArt className="mt-1 hidden h-12 w-auto shrink-0 text-sage transition-transform duration-500 ease-out group-hover:rotate-6 sm:block" />
+                    <StepArt tone="light" className="mt-2 hidden size-20 shrink-0 sm:block" />
                   </div>
                   <p className="mt-4 max-w-[21rem] text-[0.96rem] leading-[1.8] text-muted">
                     {principle.text}
@@ -107,6 +75,10 @@ export function HowItWorks() {
           })}
         </ol>
       </div>
+
+      <MascotLayer id="sleepyhead" className="absolute bottom-0 left-[2%] z-10 hidden lg:block">
+        <Sleepyhead tone="light" className="w-28 xl:w-32" />
+      </MascotLayer>
     </section>
   );
 }

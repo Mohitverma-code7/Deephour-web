@@ -3,6 +3,8 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/landing/github-icon";
 import { Logo } from "@/components/landing/logo";
+import { MascotLayer } from "@/components/landing/mascots/mascot-provider";
+import { ShyCompanion } from "@/components/landing/mascots/shy-companion";
 import { siteConfig } from "@/lib/site-config";
 
 const githubHref = siteConfig.githubUrl ?? siteConfig.githubProfileUrl;
@@ -112,11 +114,17 @@ export function SiteFooter() {
             aria-hidden="true"
             className="font-serif text-[clamp(4.2rem,18.5vw,16.5rem)] leading-[0.86] tracking-[-0.03em] text-paper"
           >
-            DeepHour<span className="text-sage">.</span>
+            DeepHour<span className="text-sage"></span>
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-paper/10 py-7 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative mt-8 flex flex-col gap-4 border-t border-paper/10 py-7 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+          <MascotLayer
+            id="shyCompanion"
+            className="absolute bottom-full right-[6%] hidden h-24 w-24 overflow-hidden md:block"
+          >
+            <ShyCompanion tone="dark" />
+          </MascotLayer>
           <p>© 2026 DeepHour. All rights reserved.</p>
           <p>Designed &amp; built by Mohit Kumar</p>
           <a

@@ -42,7 +42,7 @@ export function MarqueeStrip() {
   return (
     <section
       aria-label="DeepHour values: focus, clarity, intention, balance, simplicity"
-      className="relative overflow-hidden border-b border-ink/15 bg-forest py-5 sm:py-7"
+      className="relative z-0 shrink-0 overflow-hidden border-b border-ink/15 bg-forest py-3 sm:py-4"
     >
       <div className="marquee-track items-center">
         <MarqueeGroup />
