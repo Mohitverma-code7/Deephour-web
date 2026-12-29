@@ -2,16 +2,18 @@
 
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { useRef } from "react";
-import { CrescentMascot, DotMascot, SproutMascot } from "@/components/landing/mascots";
-import { MascotLayer } from "@/components/landing/mascots/mascot-provider";
+import { CharacterAnimationController } from "@/components/landing/mascots/character-animation-controller";
+import { FocusCharacter } from "@/components/landing/mascots/focus-character";
+import { MoonCharacter } from "@/components/landing/mascots/moon-character";
 import { Sleepyhead } from "@/components/landing/mascots/sleepyhead";
+import { SproutCharacter } from "@/components/landing/mascots/sprout-character";
 import { Reveal } from "@/components/landing/reveal";
-import { SectionLabel } from "@/components/landing/section-label";
 import { principles } from "@/lib/landing-content";
 
-const stepArt = [SproutMascot, DotMascot, CrescentMascot] as const;
+const stepArt = [SproutCharacter, FocusCharacter, MoonCharacter] as const;
 
 export function HowItWorks() {
+  const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -20,8 +22,13 @@ export function HowItWorks() {
   });
 
   return (
-    <section id="approach" className="relative border-b border-ink/10 bg-paper">
-      <div className="container-page py-24 sm:py-32">
+    <CharacterAnimationController sectionRef={sectionRef}>
+      <section
+        ref={sectionRef}
+        id="approach"
+        className="relative overflow-hidden border-b border-ink/10 bg-paper"
+      >
+      <div className="container-page pb-36 pt-24 sm:pb-44 sm:pt-32 lg:pb-48">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <h2 className="mt-6 font-serif text-[clamp(2.3rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.02em] text-ink">
@@ -64,7 +71,7 @@ export function HowItWorks() {
                         {principle.title}
                       </h3>
                     </div>
-                    <StepArt tone="light" className="mt-2 hidden size-20 shrink-0 sm:block" />
+                    <StepArt className="mt-2 block size-14 shrink-0 sm:size-20" />
                   </div>
                   <p className="mt-4 max-w-[21rem] text-[0.96rem] leading-[1.8] text-muted">
                     {principle.text}
@@ -76,9 +83,8 @@ export function HowItWorks() {
         </ol>
       </div>
 
-      <MascotLayer id="sleepyhead" className="absolute bottom-0 left-[2%] z-10 hidden lg:block">
-        <Sleepyhead tone="light" className="w-28 xl:w-32" />
-      </MascotLayer>
-    </section>
+        <Sleepyhead />
+      </section>
+    </CharacterAnimationController>
   );
 }
