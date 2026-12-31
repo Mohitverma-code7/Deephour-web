@@ -110,6 +110,6 @@ export const faqs: FaqItem[] = [
   {
     question: "Where can I read the privacy policy?",
     answer:
-      "The privacy policy is public on GitHub. The footer link opens it in a new tab.",
+      "The privacy policy is published on this site. You can open it from the footer or the link beside these questions.",
   },
 ];

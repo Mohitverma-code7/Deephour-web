@@ -16,7 +16,7 @@ export const siteConfig = {
   releaseUrl,
   downloadUrl: readPublicUrl(process.env.NEXT_PUBLIC_APP_DOWNLOAD_URL) ?? releaseUrl,
   githubProfileUrl: "https://github.com/Mohitverma-code7",
-  privacyPolicyUrl: "https://github.com/Mohitverma-code7/deephour-privacy-policy",
+  privacyPolicyUrl: "/privacy-policy",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/landing/github-icon";
 import { MascotLayer } from "@/components/landing/mascots/mascot-provider";
@@ -92,20 +93,14 @@ export function SiteFooter() {
                   </a>
                 </li>
                 <li>
-                  <a
+                  <Link
                     href={siteConfig.privacyPolicyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-[0.88rem] text-paper/70 transition-colors duration-300 hover:text-paper"
+                    className="group inline-flex items-center text-[0.88rem] text-paper/70 transition-colors duration-300 hover:text-paper"
                   >
                     <span className="border-b border-transparent pb-0.5 transition-colors duration-300 group-hover:border-paper/40">
                       Privacy policy
                     </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

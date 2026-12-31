@@ -1,7 +1,7 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { SectionLabel } from "@/components/landing/section-label";
 import { cn } from "@/lib/cn";
@@ -24,18 +24,9 @@ export function FaqSection() {
             <p className="mt-5 max-w-[20rem] text-[0.95rem] leading-[1.8] text-muted">
               Still curious? The source and the privacy notes are public.
             </p>
-            <a
-              href={siteConfig.privacyPolicyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link group mt-6"
-            >
+            <Link href={siteConfig.privacyPolicyUrl} className="text-link group mt-6">
               Read the privacy policy
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </a>
+            </Link>
 
           </div>
         </div>

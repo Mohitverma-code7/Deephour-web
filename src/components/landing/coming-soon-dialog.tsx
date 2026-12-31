@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, X } from "lucide-react";
 import { useEffect, useRef, type MouseEvent } from "react";
@@ -169,14 +170,12 @@ export function ComingSoonDialog({ open, onClose }: ComingSoonDialogProps) {
                 >
                   See how it works
                 </a>
-                <a
+                <Link
                   href={siteConfig.privacyPolicyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="btn btn-outline w-full sm:w-auto"
                 >
                   Privacy policy
-                </a>
+                </Link>
               </div>
 
               <p className="mt-5 text-[0.7rem] leading-5 text-muted">
