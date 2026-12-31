@@ -2,12 +2,13 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AppButton } from "@/components/landing/app-button";
 import { GithubIcon } from "@/components/landing/github-icon";
 import { Logo } from "@/components/landing/logo";
 import { navLinks } from "@/lib/landing-content";
 import { siteConfig } from "@/lib/site-config";
+import { isPlainLeftClick, scrollToSection } from "@/lib/smooth-scroll";
 
 const githubHref = siteConfig.githubUrl ?? siteConfig.githubProfileUrl;
 
@@ -19,9 +20,17 @@ export function SiteHeader({ onGetApp }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const pendingScrollRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      const pendingHref = pendingScrollRef.current;
+      if (pendingHref) {
+        pendingScrollRef.current = null;
+        scrollToSection(pendingHref);
+      }
+      return;
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -58,6 +67,20 @@ export function SiteHeader({ onGetApp }: SiteHeaderProps) {
     setMenuOpen(false);
   }
 
+  function handleSectionNavigation(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (!isPlainLeftClick(event)) return;
+
+    event.preventDefault();
+
+    if (menuOpen) {
+      pendingScrollRef.current = href;
+      closeMenu();
+      return;
+    }
+
+    scrollToSection(href);
+  }
+
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md">
@@ -65,7 +88,7 @@ export function SiteHeader({ onGetApp }: SiteHeaderProps) {
           <a
             href="#top"
             aria-label="DeepHour home"
-            onClick={closeMenu}
+            onClick={(event) => handleSectionNavigation(event, "#top")}
             className="shrink-0 transition-opacity duration-300 hover:opacity-75"
           >
             <Logo markSize={28} />
@@ -76,6 +99,7 @@ export function SiteHeader({ onGetApp }: SiteHeaderProps) {
               <a
                 key={link.label}
                 href={link.href}
+                onClick={(event) => handleSectionNavigation(event, link.href)}
                 className="group relative px-4 py-2 text-[0.82rem] font-medium text-muted transition-colors duration-300 hover:text-ink"
               >
                 {link.label}
@@ -152,7 +176,7 @@ export function SiteHeader({ onGetApp }: SiteHeaderProps) {
                 <motion.a
                   key={link.label}
                   href={link.href}
-                  onClick={closeMenu}
+                  onClick={(event) => handleSectionNavigation(event, link.href)}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.06 + index * 0.05, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

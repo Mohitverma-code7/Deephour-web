@@ -5,6 +5,7 @@ import { GithubIcon } from "@/components/landing/github-icon";
 import { MascotLayer } from "@/components/landing/mascots/mascot-provider";
 import { ShyCompanion } from "@/components/landing/mascots/shy-companion";
 import { siteConfig } from "@/lib/site-config";
+import { handleSectionLinkClick } from "@/lib/smooth-scroll";
 
 const githubHref = siteConfig.githubUrl ?? siteConfig.githubProfileUrl;
 
@@ -43,6 +44,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <a
                       href={link.href}
+                      onClick={(event) => handleSectionLinkClick(event, link.href)}
                       className="group inline-flex items-center text-[0.88rem] text-paper/70 transition-colors duration-300 hover:text-paper"
                     >
                       <span className="border-b border-transparent pb-0.5 transition-colors duration-300 group-hover:border-paper/40">
@@ -131,6 +133,7 @@ export function SiteFooter() {
           <p>Designed &amp; built by Mohit Kumar</p>
           <a
             href="#top"
+            onClick={(event) => handleSectionLinkClick(event, "#top")}
             className="group inline-flex items-center gap-2 text-paper/70 transition-colors duration-300 hover:text-paper"
           >
             Back to top

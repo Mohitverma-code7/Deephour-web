@@ -2,9 +2,10 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { Logo } from "@/components/landing/logo";
 import { siteConfig } from "@/lib/site-config";
+import { isPlainLeftClick, scrollToSection } from "@/lib/smooth-scroll";
 
 interface ComingSoonDialogProps {
   open: boolean;
@@ -25,9 +26,17 @@ const included = ["No account needed", "Local-first storage", "Android app"] as 
 export function ComingSoonDialog({ open, onClose }: ComingSoonDialogProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const pendingScrollRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      const pendingHref = pendingScrollRef.current;
+      if (pendingHref) {
+        pendingScrollRef.current = null;
+        scrollToSection(pendingHref);
+      }
+      return;
+    }
 
     const previouslyFocused =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -74,6 +83,14 @@ export function ComingSoonDialog({ open, onClose }: ComingSoonDialogProps) {
       if (previouslyFocused?.isConnected) previouslyFocused.focus();
     };
   }, [open, onClose]);
+
+  function handleSeeHowItWorks(event: MouseEvent<HTMLAnchorElement>) {
+    if (!isPlainLeftClick(event)) return;
+
+    event.preventDefault();
+    pendingScrollRef.current = "#approach";
+    onClose();
+  }
 
   return (
     <AnimatePresence>
@@ -147,7 +164,7 @@ export function ComingSoonDialog({ open, onClose }: ComingSoonDialogProps) {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="#approach"
-                  onClick={onClose}
+                  onClick={handleSeeHowItWorks}
                   className="btn btn-primary w-full sm:w-auto"
                 >
                   See how it works
