@@ -2,7 +2,6 @@
 
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/landing/github-icon";
-import { Logo } from "@/components/landing/logo";
 import { MascotLayer } from "@/components/landing/mascots/mascot-provider";
 import { ShyCompanion } from "@/components/landing/mascots/shy-companion";
 import { siteConfig } from "@/lib/site-config";
@@ -22,14 +21,7 @@ export function SiteFooter() {
       <div className="container-page pt-20 sm:pt-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <a
-              href="#top"
-              aria-label="DeepHour home"
-              className="inline-flex transition-opacity duration-300 hover:opacity-80"
-            >
-              <Logo inverted markSize={30} />
-            </a>
-            <p className="mt-7 max-w-[24rem] font-serif text-[clamp(1.3rem,2vw,1.6rem)] leading-[1.4] text-paper/90">
+            <p className="max-w-[24rem] font-serif text-[clamp(1.3rem,2vw,1.6rem)] leading-[1.4] text-paper/90">
               A calmer space to plan, focus, and make every hour count.
             </p>
             <ul className="mt-7 flex flex-wrap gap-2">
@@ -46,10 +38,7 @@ export function SiteFooter() {
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-7">
             <div>
-              <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-paper/45">
-                Explore
-              </p>
-              <ul className="mt-5 space-y-3">
+              <ul className="space-y-3">
                 {exploreLinks.map((link) => (
                   <li key={link.href}>
                     <a
@@ -66,10 +55,23 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-paper/45">
-                Project
-              </p>
-              <ul className="mt-5 space-y-3">
+              <ul className="space-y-3">
+                <li>
+                  <a
+                    href={siteConfig.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 text-[0.88rem] text-paper/70 transition-colors duration-300 hover:text-paper"
+                  >
+                    <span className="border-b border-transparent pb-0.5 transition-colors duration-300 group-hover:border-paper/40">
+                      Download APK
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </a>
+                </li>
                 <li>
                   <a
                     href={githubHref}

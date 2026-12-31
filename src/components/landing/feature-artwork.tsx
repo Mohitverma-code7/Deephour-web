@@ -1,10 +1,14 @@
 const FOCUS_RAYS = Array.from({ length: 40 }, (_, index) => index);
 
+function roundCoord(value: number) {
+  return Math.round(value * 1000) / 1000;
+}
+
 function ringPoint(radius: number, degrees: number, centre = 210) {
   const angle = ((degrees - 90) * Math.PI) / 180;
   return {
-    x: centre + radius * Math.cos(angle),
-    y: centre + radius * Math.sin(angle),
+    x: roundCoord(centre + radius * Math.cos(angle)),
+    y: roundCoord(centre + radius * Math.sin(angle)),
   };
 }
 

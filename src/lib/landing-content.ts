@@ -90,7 +90,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Which platforms does DeepHour support?",
     answer:
-      "DeepHour is available for Android. Use the Get DeepHour button to download it or to check current availability.",
+      "DeepHour is available for Android. Use the Get DeepHour button to open the latest release on GitHub and download the APK.",
   },
   {
     question: "How does the focus timer work?",

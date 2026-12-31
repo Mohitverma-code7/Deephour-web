@@ -27,14 +27,14 @@ cp .env.example .env.local
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Site origin used for metadata and Open Graph URLs. | Falls back to `http://localhost:3000`. |
 | `NEXT_PUBLIC_GITHUB_URL` | Public DeepHour repository URL. | Header and footer “GitHub” links use the public GitHub profile. |
-| `NEXT_PUBLIC_APP_DOWNLOAD_URL` | Android download URL. | “Get the App” opens the coming-soon dialog. |
+| `NEXT_PUBLIC_APP_DOWNLOAD_URL` | Override for the Android download URL. | Falls back to the v1.0.0 GitHub release page. |
 
 `NEXT_PUBLIC_*` values are inlined into the client bundle. Restart the dev server or rebuild after changing them. Do not commit `.env.local`.
 
 Link behavior in the site:
 
 - `Learn More` scrolls to the features section (`#features`).
-- `Get the App` opens the download link when configured; otherwise it opens the coming-soon dialog.
+- `Get DeepHour` opens the configured download link, or the v1.0.0 GitHub release page by default.
 - `GitHub` opens `NEXT_PUBLIC_GITHUB_URL` when configured; otherwise it opens the public GitHub profile.
 - `Privacy` opens the public privacy policy.
 

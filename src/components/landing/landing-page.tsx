@@ -28,7 +28,7 @@ export function LandingPage() {
       <SiteHeader onGetApp={openDialog} />
 
       <main id="main">
-        <HeroSection onGetApp={openDialog} />
+        <HeroSection />
         <HowItWorks />
         <DarkSection />
         <FaqSection />

@@ -26,6 +26,22 @@ const OUTLINE = P.forest;
 /** Exact marquee green, so the ground behind the flowers blends into the strip. */
 const MARQUEE = "#244b36";
 
+/**
+ * Trig results can differ in the last bit between Node and browsers, which
+ * breaks hydration when rendered as SVG attributes. Round them to 3 decimals.
+ */
+function roundCoord(value: number): number {
+  return Math.round(value * 1000) / 1000;
+}
+
+function pointOnCircle(angleDegrees: number, radius: number): { x: number; y: number } {
+  const radians = (angleDegrees * Math.PI) / 180;
+  return {
+    x: roundCoord(Math.cos(radians) * radius),
+    y: roundCoord(Math.sin(radians) * radius),
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* Shared helpers                                                      */
 /* ------------------------------------------------------------------ */
@@ -290,15 +306,18 @@ function Daisy({ petal, center }: { petal: string; center: string }) {
         />
       ))}
       <circle cx={0} cy={0} r={17} fill={center} stroke={OUTLINE} strokeWidth={2.4} />
-      {[0, 60, 120, 180, 240, 300].map((angle) => (
-        <circle
-          key={angle}
-          cx={Math.cos((angle * Math.PI) / 180) * 8}
-          cy={Math.sin((angle * Math.PI) / 180) * 8}
-          r={1.9}
-          fill={OUTLINE}
-        />
-      ))}
+      {[0, 60, 120, 180, 240, 300].map((angle) => {
+        const point = pointOnCircle(angle, 8);
+        return (
+          <circle
+            key={angle}
+            cx={point.x}
+            cy={point.y}
+            r={1.9}
+            fill={OUTLINE}
+          />
+        );
+      })}
     </g>
   );
 }
@@ -341,15 +360,18 @@ function Sunflower({
         />
       ))}
       <circle cx={0} cy={0} r={16} fill={center} stroke={OUTLINE} strokeWidth={2.4} />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
-        <circle
-          key={angle}
-          cx={Math.cos((angle * Math.PI) / 180) * 9}
-          cy={Math.sin((angle * Math.PI) / 180) * 9}
-          r={2}
-          fill={P.cream}
-        />
-      ))}
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => {
+        const point = pointOnCircle(angle, 9);
+        return (
+          <circle
+            key={angle}
+            cx={point.x}
+            cy={point.y}
+            r={2}
+            fill={P.cream}
+          />
+        );
+      })}
       <circle cx={0} cy={0} r={3.4} fill={P.cream} />
     </g>
   );
@@ -415,15 +437,18 @@ function Anemone({
         />
       ))}
       <circle cx={0} cy={0} r={11} fill={center} stroke={OUTLINE} strokeWidth={2.2} />
-      {[0, 60, 120, 180, 240, 300].map((angle) => (
-        <circle
-          key={`s${angle}`}
-          cx={Math.cos((angle * Math.PI) / 180) * 16}
-          cy={Math.sin((angle * Math.PI) / 180) * 16}
-          r={2}
-          fill={P.cream}
-        />
-      ))}
+      {[0, 60, 120, 180, 240, 300].map((angle) => {
+        const point = pointOnCircle(angle, 16);
+        return (
+          <circle
+            key={`s${angle}`}
+            cx={point.x}
+            cy={point.y}
+            r={2}
+            fill={P.cream}
+          />
+        );
+      })}
     </g>
   );
 }
@@ -473,15 +498,18 @@ function Cosmos({ petal, center }: { petal: string; center: string }) {
         />
       ))}
       <circle cx={0} cy={0} r={10} fill={center} stroke={OUTLINE} strokeWidth={2.2} />
-      {[0, 90, 180, 270].map((angle) => (
-        <circle
-          key={angle}
-          cx={Math.cos((angle * Math.PI) / 180) * 5}
-          cy={Math.sin((angle * Math.PI) / 180) * 5}
-          r={1.7}
-          fill={OUTLINE}
-        />
-      ))}
+      {[0, 90, 180, 270].map((angle) => {
+        const point = pointOnCircle(angle, 5);
+        return (
+          <circle
+            key={angle}
+            cx={point.x}
+            cy={point.y}
+            r={1.7}
+            fill={OUTLINE}
+          />
+        );
+      })}
     </g>
   );
 }
@@ -520,12 +548,12 @@ function Pom({
   return (
     <g>
       {ring.map((angle, i) => {
-        const rad = (angle * Math.PI) / 180;
+        const point = pointOnCircle(angle, 16);
         return (
           <circle
             key={angle}
-            cx={Math.cos(rad) * 16}
-            cy={Math.sin(rad) * 16}
+            cx={point.x}
+            cy={point.y}
             r={10.5}
             fill={i % 2 === 0 ? petal : alternate}
             stroke={OUTLINE}

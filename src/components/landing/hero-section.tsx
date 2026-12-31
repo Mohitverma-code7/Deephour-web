@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useRef } from "react";
-import { AppButton } from "@/components/landing/app-button";
 import { BotanicalGarden } from "@/components/landing/botanical-garden";
 import { MarqueeStrip } from "@/components/landing/marquee-strip";
 import { FlyingExplorer } from "@/components/landing/mascots/flying-explorer";
@@ -24,16 +23,7 @@ const lineUp: Variants = {
   },
 };
 
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE } },
-};
-
-interface HeroSectionProps {
-  onGetApp: () => void;
-}
-
-export function HeroSection({ onGetApp }: HeroSectionProps) {
+export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const skyRef = useRef<HTMLDivElement>(null);
@@ -65,20 +55,6 @@ export function HeroSection({ onGetApp }: HeroSectionProps) {
               </motion.span>
             </span>
           </h1>
-
-          <motion.div
-            variants={fadeUp}
-            className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
-          >
-            <AppButton
-              onGetApp={onGetApp}
-              size="lg"
-              className="w-full [&>*]:w-full sm:w-auto"
-            />
-            <a href="#approach" className="btn btn-outline btn-lg w-full sm:w-auto">
-              Explore DeepHour
-            </a>
-          </motion.div>
         </motion.div>
       </div>
 
