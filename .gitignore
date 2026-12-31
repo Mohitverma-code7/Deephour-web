@@ -17,6 +17,13 @@
 /.next/
 /out/
 
+# launch-video outputs and film projects (never commit)
+/output/
+/deephour-hook/
+/deephour-launch/
+*deephour*launch*
+*deephour*hook*
+
 # production
 /build
 
